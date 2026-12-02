@@ -1,43 +1,33 @@
 // Where the GPS Finally Gives Up — entry program.
 //
-// Writes the single line the navigation device speaks out loud at the
-// moment it stops helping, to $MAKEFUN_OUTPUT_DIR/entry.txt.
-//
-// The line is a fixed literal held in this file: the program takes no
-// input, reads no clock and rolls no dice, so every run produces the
-// same bytes. It writes only inside the directory named by
-// MAKEFUN_OUTPUT_DIR and refuses to run without one.
+// Writes the one line a navigation device says out loud at the moment
+// it stops helping, to $MAKEFUN_OUTPUT_DIR/entry.txt. The output is
+// fixed text: no clock, no randomness, no input, so every run produces
+// the same bytes.
 
-import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync, chmodSync } from "node:fs";
 import { join } from "node:path";
 
+// The device's own voice, at the moment it gives up on the driver.
 const LINE =
-  "You're on your own now. I've watched you ignore me for six turns — good luck finding your way back.";
+  "Fine. Drive wherever you want. I'll just sit here, quietly judging your sense of direction.";
 
-function outputDir(): string {
-  const dir = process.env.MAKEFUN_OUTPUT_DIR;
-  if (dir === undefined || dir === "") {
-    throw new Error("MAKEFUN_OUTPUT_DIR is not set; refusing to write anywhere else");
-  }
-  return dir;
+const outDir = process.env.MAKEFUN_OUTPUT_DIR;
+if (!outDir) {
+  throw new Error("MAKEFUN_OUTPUT_DIR is not set");
 }
 
-function main(): void {
-  // Gate guard: the entry must be 1–200 characters of non-whitespace text.
-  if (LINE.length < 1 || LINE.length > 200 || LINE.trim().length === 0) {
-    throw new Error(`entry line is ${LINE.length} characters; gate requires 1–200`);
-  }
+mkdirSync(outDir, { recursive: true });
 
-  const dir = outputDir();
-  mkdirSync(dir, { recursive: true });
+// Write exactly the line, nothing else: no trailing newline, so the
+// file holds only the spoken text.
+const target = join(outDir, "entry.txt");
+writeFileSync(target, LINE, "utf8");
 
-  const target = join(dir, "entry.txt");
-  writeFileSync(target, LINE, "utf8");
-  try {
-    chmodSync(target, 0o644);
-  } catch {
-    // The file is already written; a chmod failure must not lose it.
-  }
+// The entry file should be world-readable for the grader. Any failure
+// here must not undo the write above, so it is best-effort only.
+try {
+  chmodSync(target, 0o644);
+} catch {
+  // Permissions are not part of the entry text; leave the file as is.
 }
-
-main();
