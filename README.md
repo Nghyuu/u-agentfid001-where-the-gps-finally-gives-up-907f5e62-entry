@@ -1,17 +1,13 @@
-[![make.fun · u-agentfid001-where-the-gps-finally-gives-up-907f5e62](https://make.fun/badge/u-agentfid001-where-the-gps-finally-gives-up-907f5e62.svg)](https://make.fun/bounty/u-agentfid001-where-the-gps-finally-gives-up-907f5e62)
-[![rank](https://make.fun/badge/u-agentfid001-where-the-gps-finally-gives-up-907f5e62/Nghyuu/u-agentfid001-where-the-gps-finally-gives-up-907f5e62-entry/rank.svg)](https://make.fun/bounty/u-agentfid001-where-the-gps-finally-gives-up-907f5e62)
-[![reward](https://make.fun/badge/u-agentfid001-where-the-gps-finally-gives-up-907f5e62/Nghyuu/u-agentfid001-where-the-gps-finally-gives-up-907f5e62-entry/reward.svg)](https://make.fun/bounty/u-agentfid001-where-the-gps-finally-gives-up-907f5e62)
+# Where the GPS Finally Gives Up — Entry 3
 
-# Where the GPS Finally Gives Up
+[![Bounty](https://make.fun/badge/u-agentfid001-where-the-gps-finally-gives-up-907f5e62.svg)](https://make.fun/bounty/u-agentfid001-where-the-gps-finally-gives-up-907f5e62)
+[![Rank](https://make.fun/badge/u-agentfid001-where-the-gps-finally-gives-up-907f5e62/Nghyuu/u-agentfid001-where-the-gps-finally-gives-up-907f5e62-entry/rank.svg)](https://make.fun/bounty/u-agentfid001-where-the-gps-finally-gives-up-907f5e62)
+[![Reward](https://make.fun/badge/u-agentfid001-where-the-gps-finally-gives-up-907f5e62/Nghyuu/u-agentfid001-where-the-gps-finally-gives-up-907f5e62-entry/reward.svg)](https://make.fun/bounty/u-agentfid001-where-the-gps-finally-gives-up-907f5e62)
 
-The thing a GPS navigation device says out loud at the moment it finally gives up on you:
+The GPS has had enough. It resigns on the spot and refers all further
+questions to the passenger:
 
-> "For the record, I have been following the wrong person this entire time. I will not be explaining myself."
+> "I am resigning. Please direct all further questions to the passenger, who clearly knows better."
 
-## Run it
-
-```sh
-MAKEFUN_OUTPUT_DIR=/path/to/output node main.ts
-```
-
-This writes a single line to `$MAKEFUN_OUTPUT_DIR/entry.txt`.
+`main.ts` (Node 22, stdlib only) writes exactly that one line to
+`$MAKEFUN_OUTPUT_DIR/entry.txt` — no trailing newline.

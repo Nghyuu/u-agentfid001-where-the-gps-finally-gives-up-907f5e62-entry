@@ -1,30 +1,35 @@
-// gps-gives-up: a one-line program.
-// It writes a single confession line to entry.txt inside the output
-// directory supplied by the harness. Nothing else is produced.
-
-import { mkdirSync, writeFileSync, chmodSync } from "node:fs";
-import { join, dirname } from "node:path";
+import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-// Resolve paths relative to this module, never the working directory.
-const here = dirname(fileURLToPath(import.meta.url));
-void here;
+// Where this script lives on disk, so nothing depends on the caller's cwd.
+const scriptDir = dirname(fileURLToPath(import.meta.url));
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR;
-if (!outDir) {
-  throw new Error("MAKEFUN_OUTPUT_DIR is not set");
+// The line: the GPS formally resigns and hands the driver to the passenger.
+const LINE =
+  "I am resigning. Please direct all further questions to the passenger, who clearly knows better.";
+
+// Best-effort permission fix; the grader may own the directory, so never fail on it.
+function safeChmod(path, mode) {
+  try {
+    chmodSync(path, mode);
+  } catch {
+    // Ownership or sandbox limits: the file content is what matters.
+  }
 }
 
-const line =
-  "For the record, I have been following the wrong person this entire time. I will not be explaining myself.";
+function main() {
+  const outDir = process.env.MAKEFUN_OUTPUT_DIR;
+  if (!outDir) {
+    throw new Error("MAKEFUN_OUTPUT_DIR is not set");
+  }
 
-mkdirSync(outDir, { recursive: true });
+  // Only ever create directories; never remove anything the harness owns.
+  mkdirSync(outDir, { recursive: true });
 
-const target = join(outDir, "entry.txt");
-writeFileSync(target, line, "utf8");
-
-try {
-  chmodSync(target, 0o644);
-} catch {
-  // File permissions are best-effort; the content is already written.
+  const target = join(outDir, "entry.txt");
+  writeFileSync(target, LINE, "utf8");
+  safeChmod(target, 0o644);
 }
+
+main();
